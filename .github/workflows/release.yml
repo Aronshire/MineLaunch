@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Build & Publish MineLaunch Release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 1. Verify & package API Server
+      - name: Install, build & test API
+        working-directory: api
+        run: |
+          npm ci
+          npm run build
+          npm test
+
+      - name: Package API distribution archive
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          New-Item -ItemType Directory -Force -Path release-stage/minelaunch-api | Out-Null
+          Copy-Item -Recurse api/dist release-stage/minelaunch-api/dist
+          Copy-Item api/package.json, api/package-lock.json, api/.env.example, api/README.md release-stage/minelaunch-api/
+          Compress-Archive -Path release-stage/minelaunch-api/* -DestinationPath "minelaunch-api-$tag.zip" -Force
+
+      # 2. Build & package Electron Desktop Launcher (.exe + latest.yml auto-updater)
+      - name: Install & build Desktop Launcher
+        working-directory: launcher
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package Windows NSIS Installer & publish to GitHub Releases
+        working-directory: launcher
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx --yes electron-builder@25.1.8 --win nsis --publish always
+
+      # 3. Attach API zip alongside Launcher Setup .exe on the GitHub Release
+      - name: Upload API bundle to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" "minelaunch-api-${{ github.ref_name }}.zip" --clobber

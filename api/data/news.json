@@ -1,0 +1,20 @@
+[
+  {
+    "id": 2,
+    "slug": "minelaunch-v2-yayinda",
+    "title": "MineLaunch v2.0 Yayında!",
+    "summary": "TypeScript mimarisi, Fabric 1.21+ desteği ve otomatik SHA-256 mod doğrulama sistemi aktif.",
+    "imageUrl": "/launch.jpg",
+    "url": "https://github.com/Aronshire",
+    "createdAt": "2026-12-13T12:00:00.000Z"
+  },
+  {
+    "id": 1,
+    "slug": "yeni-sezon-duyurusu",
+    "title": "Performans & Kaynak Paketi Güncellemesi",
+    "summary": "Otomatik Eclipse Temurin JDK kurulumu ve hızlı sunucu bağlantısı devrede.",
+    "imageUrl": "/hero.webp",
+    "url": "https://github.com/Aronshire",
+    "createdAt": "2026-12-01T12:00:00.000Z"
+  }
+]

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/.token-secret
+data/accounts.json
+logs/
+ssl/
+*.log
+.DS_Store
+Thumbs.db

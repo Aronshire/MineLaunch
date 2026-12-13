@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.body {
+  background-color: #161616;
+  color: white;
+  user-select: none;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 10px;
+  width: 100vw;
+  height: 100vh;
+  margin: 0; /* Sayfanın kenar boşluklarını sıfırlar */
+  padding: 0; /* Sayfanın iç boşluklarını sıfırlar */
+  box-sizing: border-box; /* Kenar boşlukları ve dolguları hesaba kat */
+}
+
+::-webkit-scrollbar {
+  
+  width: 6px; /* Scroll çubuğunun genişliği */
+}
+
+.custom-scroll {
+  padding-right: 10px; /* Scroll çubuğunun sol tarafına boşluk ekler */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(51, 49, 48); /* Scroll çubuğunun rengi ve saydamlığı */
+  border-radius: 10px; /* Scroll çubuğunun yuvarlak köşeleri */
+  padding-right: 10px;
+  scroll-padding-right: 100px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent; /* Scroll çubuğunun arka planının saydam olması */
+}
+
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 10px;
+    height: 100%;
+    background-color: #161616;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+.launchButton:hover {
+    box-shadow: 0 0 50px 0 rgb(255 149 0 / var(--tw-bg-opacity, 1));
+}
+
+.launchButton2:hover {
+  box-shadow: 0 0 50px 0 rgb(13 148 136 / var(--tw-bg-opacity, 1));
+}
+
+.custom-crop {
+  clip-path: inset(0 0 80px 0); /* Crop 10px from the bottom */
+}
+
+.user {
+  box-shadow: 0 0 25px 0 rgb(255 149 0 / var(--tw-bg-opacity, 1));
+}
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  gap: 20px;
+}
+
+.button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px; /* Genişlik */
+  height: 24px; /* Yükseklik */
+  background-color: white; /* Yeşil renk */
+  border-radius: 50%; /* Yuvarlak */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background-color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.no-arrows::-webkit-outer-spin-button,
+.no-arrows::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-arrows {
+  -moz-appearance: textfield;
+}
